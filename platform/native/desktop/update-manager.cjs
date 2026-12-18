@@ -60,10 +60,21 @@ class UpdateManager {
     const roots = {};
     const allowedRoot = path.resolve(this.root, 'bundles');
     for (const [id, value] of Object.entries(this.state.bundles || {})) {
+      if (this.effectiveInstalledBundle(id) !== value) continue;
       const resolved = typeof value?.path === 'string' ? path.resolve(value.path) : '';
       if (BUNDLES[id] && resolved.startsWith(`${allowedRoot}${path.sep}`) && fs.existsSync(resolved)) roots[id] = resolved;
     }
     return roots;
+  }
+
+  effectiveInstalledBundle(id) {
+    const downloaded = this.state.bundles?.[id];
+    const baseline = this.installedBaseline?.bundles?.[id];
+    if (!baseline) return downloaded;
+    if (!downloaded) return baseline;
+    const installedDate = Date.parse(baseline.publishedAt);
+    const downloadedDate = Date.parse(downloaded.publishedAt);
+    return Number.isFinite(installedDate) && (!Number.isFinite(downloadedDate) || installedDate >= downloadedDate) ? baseline : downloaded;
   }
 
   async check() {
@@ -78,7 +89,7 @@ class UpdateManager {
 
   availableBundles(manifest, includeDeferred = false) {
     return manifest.bundles.filter(bundle => {
-      const current = this.state.bundles?.[bundle.id] || this.installedBaseline?.bundles?.[bundle.id];
+      const current = this.effectiveInstalledBundle(bundle.id);
       const held = this.state.deferredUpdates?.[bundle.id];
       if (!includeDeferred && held?.version === bundle.version && held.sha256 === bundle.sha256 && held.baseVersion === current?.version) return false;
       if (current?.version === bundle.version) return false;

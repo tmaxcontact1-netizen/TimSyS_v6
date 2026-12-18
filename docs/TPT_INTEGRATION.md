@@ -36,6 +36,8 @@ Full Windows staging verifies and copies `TIMSYS_SOLVER_RUNTIME_ROOT` (or `apps/
 
 ## Verification
 
+Main integration and installer preparation also harden startup selection: the packaged bootstrap and native update manager apply the full installer baseline before selecting downloaded code. Older downloaded platform, launcher and app bundles remain on disk as history but cannot override a newer full installation. Later compatible updates remain selectable. Regression fixtures verify preserved saved work, unchanged update-state bytes and bootstrap selection. No installed profile is reset or copied.
+
 - Controlled MiniSAT and pinned portable CP-SAT success and infeasibility tests.
 - Native persistence, command replay/conflict, rollback, restart, read/edit permissions and central account identity checks.
 - Observation creation, attachment bytes, upload replay/conflict and native leave-form submission checks.

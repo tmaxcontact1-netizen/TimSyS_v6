@@ -8,7 +8,7 @@ The subsequent main-branch merge retains main's school navigation/task controls,
 
 ### TPT shared school-planning integration — 18 December 2026
 
-TPT is integrated in isolated source as an additional launcher app; Principal’Ed is retained. All imported backend implementations, persistence, attachments, schedules, notifications and both solvers are owned by `platform/services/school-planning`. TPT and Principal’Ed have a shared pinned `school-planning@1.0.0` contract; the app contains frontend source and transport only. Existing installed apps and data are untouched. Source integration is not installation or publication. See [TPT_INTEGRATION.md](TPT_INTEGRATION.md) for ownership, verification, packaging and the missing school-data/P08 acceptance prerequisites. Q35 validation remains inactive.
+TPT is integrated into local main as an additional launcher app; Principal’Ed is retained. All imported backend implementations, persistence, attachments, schedules, notifications and both solvers are owned by `platform/services/school-planning`. TPT and Principal’Ed have a shared pinned `school-planning@1.0.0` contract; the app contains frontend source and transport only. Compatible installer preparation includes startup protection against older downloaded bundles overriding a newer full installation. Existing installed apps and data are untouched. Source integration is not installation or publication. See [TPT_INTEGRATION.md](TPT_INTEGRATION.md) for ownership, verification, packaging and the missing school-data/P08 acceptance prerequisites. Q35 validation remains inactive.
 
 ### Q35 integration and compatible release — 6 November 2026
 

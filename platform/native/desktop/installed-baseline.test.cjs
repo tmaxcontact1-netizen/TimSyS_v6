@@ -21,6 +21,31 @@ test('installed full-build baseline supersedes older feed archives without claim
   manifest.bundles[0].version = 'c'.repeat(16); manifest.publishedAt = '2026-11-01T08:00:00Z';
   assert.equal((await manager.check()).updateAvailable, true, 'later releases remain discoverable');
 });
+test('a full installer supersedes older downloaded code without deleting update history or app data', async t => {
+  const { root, baselineFile } = await fixture(t);
+  const installedAt = '2026-12-18T17:00:00Z';
+  const bundles = {};
+  for (const id of ['platform', 'launcher-ui', 'researched']) bundles[id] = { version: '1.1.0', publishedAt: installedAt };
+  await fs.writeFile(baselineFile, JSON.stringify({ schemaVersion: 1, bundles }));
+  const previous = { schemaVersion: 1, bundles: {} };
+  for (const id of Object.keys(bundles)) {
+    const folder = path.join(root, 'updates/bundles', id, 'older'); await fs.mkdir(folder, { recursive: true });
+    previous.bundles[id] = { version: 'a'.repeat(16), publishedAt: '2026-11-15T12:00:00Z', path: folder };
+  }
+  await fs.writeFile(path.join(root, 'updates/state.json'), JSON.stringify(previous));
+  const original = await fs.readFile(path.join(root, 'updates/state.json'), 'utf8');
+  const savedWork = path.join(root, 'existing-work.txt'); await fs.writeFile(savedWork, 'Preserved work');
+  const manifest = { schemaVersion: 1, releaseVersion: 'older-feed', publishedAt: '2026-11-16T12:00:00Z', bundles: [{ id: 'launcher-ui', version: 'b'.repeat(16), sha256: 'c'.repeat(64), size: 1, url: 'https://example.test/ui.zip' }] };
+  const manager = new UpdateManager({ dataRoot: root, baselineFile, currentLauncherVersion: '1.1.0', manifestUrl: 'https://example.test/latest.json', fetchImpl: async () => Response.json(manifest) });
+  assert.deepEqual(manager.activeRoots(), {});
+  assert.equal((await manager.check()).updateAvailable, false);
+  assert.equal(await fs.readFile(savedWork, 'utf8'), 'Preserved work');
+  assert.equal(await fs.readFile(path.join(root, 'updates/state.json'), 'utf8'), original);
+  for (const value of Object.values(previous.bundles)) assert.equal((await fs.stat(value.path)).isDirectory(), true);
+  manager.state.bundles.platform.publishedAt = '2026-12-19T00:00:00Z';
+  assert.equal(manager.activeRoots().platform, previous.bundles.platform.path, 'A genuinely later compatible update remains selectable');
+});
+
 test('central host prevents a version downgrade even when the feed date is newer', async t => {
   const { root, baselineFile } = await fixture(t), candidate = path.join(root, 'candidate');
   await fs.mkdir(path.join(candidate, 'dist'), { recursive: true });
