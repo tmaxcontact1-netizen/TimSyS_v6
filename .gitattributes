@@ -6,3 +6,5 @@ platform/modules/**/migrations/*.sql -text whitespace=cr-at-eol
 platform/services/wardrobe/migrations/*.sql -text whitespace=cr-at-eol
 platform/services/dressed/migrations/*.sql -text whitespace=cr-at-eol
 platform/services/researched/migrations/*.sql -text whitespace=cr-at-eol
+# This applied migration's original trailing space is part of its recorded hash.
+platform/migrations/005_route_permissions.sql whitespace=-blank-at-eol,cr-at-eol
