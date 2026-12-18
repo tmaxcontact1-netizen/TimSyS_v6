@@ -27,7 +27,7 @@ async function digest(file) {
 async function inventory(directory, prefix = "") {
   const result = new Map();
   for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if((entry.name==="tradeed"&&/[\\/]platform[\\/]services$/.test(directory))||["node_modules","modules-runtime","data",".git"].includes(entry.name)||(entry.name==="app-adapters"&&directory.endsWith("ai_gateway")))continue;
+    if((entry.name==="tradeed"&&/[\\/]platform[\\/]services$/.test(directory))||["node_modules","modules-runtime","data",".git","__pycache__"].includes(entry.name)||(entry.name==="runtime"&&directory.endsWith("school-planning"))||(entry.name==="app-adapters"&&directory.endsWith("ai_gateway")))continue;
     const relative = prefix ? join(prefix, entry.name) : entry.name;
     const absolute = join(directory, entry.name);
     if (entry.isDirectory()) {
@@ -122,6 +122,10 @@ async function verifyManifest(relative) {
 
 await Promise.all([
   requirePath("platform/modules-runtime"),
+  requirePath('platform/services/school-planning/runtime/python/python.exe'),
+  requirePath('platform/services/school-planning/solvers/minisat-payload.json'),
+  requirePath('apps/tpt/dist/frontend/index.html'),
+  verifyManifest('apps/tpt/timsys.app.json'),
   requirePath("platform/native/desktop/inspection-host-gateway.cjs"),
   requirePath("platform/native/desktop/tradeed-sandbox-contract.json"),
   requirePath("apps/tradeed/frontend/index.html"),
@@ -158,6 +162,7 @@ await Promise.all([
   ...["package.json","package-lock.json","index.js","timsys.app.json","config","contracts","engine","frontend","migrations","modules","packages","scripts","services","native","shared"].map((item) => verifyCurrent(`platform/${item}`)),
   ...["frontend","timsys.app.json","timsys.services.json"].map((item) => verifyCurrent(`apps/tradeed/${item}`)),
   verifyCurrent("apps/principaled/dist"),
+  ...['dist/frontend','timsys.app.json','timsys.services.json'].map(item => verifyCurrent('apps/tpt/' + item)),
   ...["dist/frontend","timsys.app.json","timsys.services.json"].map((item) => verifyCurrent(`apps/dressed/${item}`)),
   ...["dist/frontend","timsys.app.json","timsys.services.json"].map((item) => verifyCurrent(`apps/researched/${item}`)),
   ...["bin", "lib", "share", "server_license.txt", "commandlinetools_3rd_party_licenses.txt"]
@@ -211,6 +216,12 @@ await Promise.all([
   verifyMigrations("researched", "Research'Ed"),
 ]);
 
+try {
+  const { verify } = await import('../platform/scripts/prepare-school-solver-runtime.cjs');
+  await verify(join(stage, 'platform/services/school-planning/runtime/python'));
+  const ui = await readFile(join(root, 'apps/launcher/dist/tpt/index.html'), 'utf8');
+  if (!ui.includes('timsys-tpt-v1') || /getStagingTimetableSolverAssets|solveWithMiniSatWorker/.test(ui)) throw Error('TPT UI transport/solver ownership mismatch');
+} catch (error) { failures.push('TPT runtime verification failed: ' + error.message); }
 if (failures.length > 0) {
   process.stderr.write(
     `Windows runtime verification failed:\n- ${failures.join("\n- ")}\n`,
@@ -218,7 +229,7 @@ if (failures.length > 0) {
   process.exit(1);
 }
 process.stdout.write(
-  "Windows runtime verified: launcher, platform, TradeEd, Dress'Ed, Research'Ed, PostgreSQL, migrations, and production dependencies are staged.\n",
+  "Windows runtime verified: launcher, platform, TPT, both solver runtimes, Principal'Ed, TradeEd, Dress'Ed, Research'Ed, PostgreSQL, migrations, and production dependencies are staged.\n",
 );
 
 

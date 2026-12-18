@@ -1,0 +1,13 @@
+
+ html[data-periodic-frame] .tbo-tiles{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+ html[data-periodic-frame] .tbo-tiles button{min-height:36px;padding:7px 13px;border:1px solid #d2ddd2;border-radius:7px;background:#fffefb;color:#244b3a;font-weight:600;line-height:1.35;text-align:left}
+ html[data-periodic-frame] .tbo-tiles button:hover:not(:disabled),
+ html[data-periodic-frame] .tbo-tiles button[aria-pressed="true"],
+ html[data-periodic-frame] .tbo-tiles button.active{background:#edf3eb;border-color:#9ab29f;color:#244b3a;box-shadow:none}
+ html[data-periodic-frame] .tbo-tile-content[hidden]{display:none!important}
+ html[data-periodic-frame] .tbo-display-heading{margin:0 0 10px;font-size:13px;font-weight:600;color:#365e3e}
+ html[data-periodic-frame] .differentiation-strategy-picker>.tbo-display-heading,
+ html[data-periodic-frame] .observer-guide>.tbo-display-heading{padding:10px 12px;margin:0}
+ html[data-periodic-frame] .differentiation-strategies .horizontal-checks{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+ html[data-periodic-frame] .section-navigation-panel .capture-tabs a.active{background:#edf3eb;border-color:#9ab29f;color:#244b3a}
+ @media print{.tbo-tiles{display:none!important}html[data-periodic-frame] .tbo-tile-content[hidden]{display:block!important}}

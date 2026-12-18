@@ -1,6 +1,6 @@
 "use strict";
 const PROTOCOL = "timsys.services.v1";
-const APPS = Object.freeze(["principaled", "dressed", "researched", "tradeed"]);
+const APPS = Object.freeze(["principaled", "dressed", "researched", "tradeed", "tpt"]);
 const VERSION = /^\d+\.\d+\.\d+$/;
 const IDENTIFIER = /^[a-z][a-z0-9_-]{0,63}$/;
 const { assertSchema, validate } = require("./schema.cjs");

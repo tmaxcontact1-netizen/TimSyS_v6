@@ -1,0 +1,17 @@
+{
+  "name": "school_planning", "version": "1.0.0", "author": "TimSyS",
+  "dependencies": ["db", "auth", "log"],
+  "provides": ["capability:school-planning.v1"], "requires": [],
+  "routes": [
+    {"path": "/api/timsys/v1/apps/:appId/shared/school-planning/1.0.0/contract", "method": "GET", "handler": "school_planning_catalogue", "auth_required": true, "permissions": []},
+    {"path": "/api/timsys/v1/apps/:appId/shared/school-planning/1.0.0/rpc", "method": "POST", "handler": "school_planning_invoke", "auth_required": true, "permissions": []},
+    {"path": "/api/timsys/v1/apps/:appId/shared/school-planning/1.0.0/files/:id", "method": "GET", "handler": "school_planning_file", "auth_required": true, "permissions": []}
+  ],
+  "schema": {"tables": ["school_planning_workspaces", "school_planning_receipts", "school_planning_audit"], "migrations": ["migrations/001_school_planning.sql"]},
+  "events": {"publishes": [], "subscribes": []},
+  "functions": [
+    {"name": "school_planning_catalogue", "exports": "catalogue"},
+    {"name": "school_planning_invoke", "exports": "invoke"},
+    {"name": "school_planning_file", "exports": "file"}
+  ]
+}

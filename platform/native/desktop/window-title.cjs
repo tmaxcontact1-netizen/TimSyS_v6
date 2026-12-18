@@ -1,4 +1,4 @@
-const names = { timsys: 'TimSyS Launcher', 'principal-ed': 'Principal’Ed', principaled: 'Principal’Ed', builder: 'Builder', dressed: 'Dress’Ed', researched: 'Research’Ed', tradeed: 'Trade’Ed · Inspection', assistant: 'AI integration' };
+const names = { tpt: 'TPT', timsys: 'TimSyS Launcher', 'principal-ed': 'Principal’Ed', principaled: 'Principal’Ed', builder: 'Builder', dressed: 'Dress’Ed', researched: 'Research’Ed', tradeed: 'Trade’Ed · Inspection', assistant: 'AI integration' };
 
 function appWindowTitle(appId) { return names[appId] || names.timsys; }
 function launcherWindowTitle(address) {
@@ -6,6 +6,7 @@ function launcherWindowTitle(address) {
     const pathname = new URL(address).pathname;
     if (/^\/app\/principal-?ed(?:\/|$)/.test(pathname)) return names.principaled;
     if (/^\/(?:app\/builder|modules)(?:\/|$)/.test(pathname)) return names.builder;
+    if (/^\/app\/tpt(?:\/|$)/.test(pathname)) return names.tpt;
     if (/^\/assistant(?:\/|$)/.test(pathname)) return names.assistant;
   } catch { /* The launcher has not loaded its first page yet. */ }
   return names.timsys;

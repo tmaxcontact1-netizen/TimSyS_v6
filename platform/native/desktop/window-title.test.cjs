@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),{EventEmitter}=require('node:events');
 const {appWindowTitle,launcherWindowTitle,bindWindowTitle}=require('./window-title.cjs');
 test('native app titles survive document title changes, reloads and page navigation',()=>{
-  for(const id of ['principal-ed','builder','dressed','researched','tradeed','assistant']){
+  for(const id of ['tpt','principal-ed','builder','dressed','researched','tradeed','assistant']){
     const window=new EventEmitter();window.webContents=new EventEmitter();window.isDestroyed=()=>false;window.setTitle=value=>window.title=value;
     const expected=appWindowTitle(id);bindWindowTitle(window,expected);let prevented=false;
     window.emit('page-title-updated',{preventDefault:()=>prevented=true},'TimSyS Launcher');assert.equal(prevented,true);assert.equal(window.title,expected);

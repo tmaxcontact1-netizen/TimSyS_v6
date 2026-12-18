@@ -1,0 +1,15 @@
+{
+  "owner": "timsys",
+  "serviceId": "school-planning",
+  "version": "1.0.0",
+  "apps": ["tpt", "principaled"],
+  "basePath": "/api/timsys/v1/apps/{appId}/shared/school-planning/1.0.0",
+  "identity": "TimSyS authenticated account and application permission",
+  "storage": "Shared school workspace, optimistic revision, atomic command receipt and audit",
+  "operations": {
+    "catalogue": {"method": "GET", "path": "/contract", "permission": "school-planning:read"},
+    "invoke": {"method": "POST", "path": "/rpc", "permission": "school-planning:read", "idempotency": "required", "maximumInputBytes": 8388608},
+    "file": {"method": "GET", "path": "/files/{id}", "permission": "school-planning:read", "recordAuthorization": "owner, school administrator or observation record member"}
+  },
+  "solvers": {"minisat": "TimSyS worker with bundled licensed WebAssembly", "cp-sat": "TimSyS child process with ortools==9.15.6755"}
+}

@@ -10,6 +10,7 @@ test('the same File / AI integration order separates Back, launcher return and C
 });
 test('workspace pop-outs preserve the authorised local route and reject foreign or privileged destinations',()=>{
   const base='http://127.0.0.1:50123';
+  assert.equal(popoutTarget(base+'/app/tpt?view=studio',base),base+'/app/tpt?view=studio');
   assert.equal(popoutTarget(base+'/app/principaled?execution_view=mine',base),base+'/app/principaled?execution_view=mine');
   assert.equal(popoutTarget(base+'/modules',base),base+'/modules');
   assert.equal(popoutTarget(base+'/app/principal-ed',base),base+'/app/principal-ed');

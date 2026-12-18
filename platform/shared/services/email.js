@@ -61,4 +61,14 @@ function sendPasswordReset(userEmail, resetToken) {
 module.exports = {
   initEmail: initEmail,
   sendPasswordReset: sendPasswordReset,
+  sendSchoolNotification: async function(message) {
+    var t = initEmail();
+    if (!t) throw new Error('SMTP not configured');
+    var options = typeof message.args[0] === 'object' ? message.args[0] : { to: message.args[0], subject: message.args[1], body: message.args[2] };
+    if (typeof options.to !== 'string' || /[\r\n]/.test(options.to)) throw new Error('Invalid notification recipient');
+    var origin = new URL(process.env.FRONTEND_URL);
+    if (!['http:', 'https:'].includes(origin.protocol) || origin.username || origin.password) throw new Error('Configure the school frontend address');
+    var body = String(options.body || '').replace(/(^|\s)\/app\/tpt/g, function(_, prefix) { return prefix + origin.origin + '/app/tpt'; });
+    await t.sendMail({ from: process.env.SMTP_FROM || 'noreply@timsys.local', to: options.to, subject: options.subject, text: body, html: options.htmlBody, messageId: '<school-' + message.id + '@timsys.local>' });
+  },
 };

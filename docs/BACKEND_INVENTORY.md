@@ -6,6 +6,10 @@ The subsequent main-branch merge retains main's school navigation/task controls,
 
 ## Ownership
 
+### TPT shared school-planning integration — 18 December 2026
+
+TPT is integrated in isolated source as an additional launcher app; Principal’Ed is retained. All imported backend implementations, persistence, attachments, schedules, notifications and both solvers are owned by `platform/services/school-planning`. TPT and Principal’Ed have a shared pinned `school-planning@1.0.0` contract; the app contains frontend source and transport only. Existing installed apps and data are untouched. Source integration is not installation or publication. See [TPT_INTEGRATION.md](TPT_INTEGRATION.md) for ownership, verification, packaging and the missing school-data/P08 acceptance prerequisites. Q35 validation remains inactive.
+
 ### Q35 integration and compatible release — 6 November 2026
 
 The installed platform component is d8a5ca23338e0149c56308f2. It preserves Research'Ed 2026.11.06.3, the repaired dashboard, isolated Research/Dress database bindings and the existing inspection-only Trade'Ed gateway. Q35 is TimSyS-owned source under platform/services/tradeed-q35 and an independent runtime outside launcher bundles. The registry is platform/services/independent-services.json; its read-only status contract is /api/timsys/v1/services/tradeed-q35/1.0.0.

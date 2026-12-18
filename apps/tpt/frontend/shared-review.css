@@ -1,0 +1,42 @@
+
+/* The teacher's restricted shared view uses the same school identity. */
+@media screen {
+ body #sharedObservationView{max-width:1120px;padding:32px 28px 48px;background:transparent;font-family:'Segoe UI',Arial,sans-serif}
+ body #sharedObservationView>header{position:relative;overflow:hidden;padding:36px 40px;border-bottom:4px solid #b89a64;border-radius:18px;background:linear-gradient(115deg,#183e35,#2b5748);box-shadow:0 12px 35px #173b3512}
+ body #sharedObservationView>header::after{content:'';position:absolute;right:28px;bottom:-3px;width:230px;height:180px;opacity:.3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 180'%3E%3Cg fill='none' stroke='%23d5bf8c' stroke-width='1.5'%3E%3Cpath d='M5 180V80Q5 42 50 12Q95 42 95 80V180M15 180V82Q15 50 50 25Q85 50 85 82V180M115 180V80Q115 42 160 12Q205 42 205 80V180M125 180V82Q125 50 160 25Q195 50 195 82V180'/%3E%3C/g%3E%3C/svg%3E") bottom right/contain no-repeat;pointer-events:none}
+ body #sharedObservationView>header>*{position:relative;z-index:1}
+ .shared-review-brand{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#e6d4a8;margin-bottom:18px}
+ body #sharedObservationView>header h1{font-size:38px;line-height:1.15;color:#fff9ed;margin:0 0 12px;max-width:78%;overflow-wrap:anywhere}
+ body #sharedObservationView>header p{color:#e1e9df;line-height:1.5;margin-bottom:22px}
+ body #sharedObservationView>header .button{background:#f4efdf;color:#254a3b;border-color:#d5c394;padding:9px 18px}
+ .shared-review-nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;overflow-x:auto;padding:12px 8px;margin:0 -8px 24px;background:#f4f3eef5;border-bottom:1px solid #d8dfd4;scrollbar-width:thin;backdrop-filter:blur(8px)}
+ .shared-nav-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#657365;white-space:nowrap;padding:0 8px}
+ .shared-review-nav a{flex:none;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:9px 13px;border:1px solid #d6dfd1;border-radius:20px;font-size:12px;text-decoration:none;background:#fffefb;color:#31533f}
+ .shared-review-nav a:hover,.shared-review-nav a[aria-current]{background:#285e49;color:#fffdf5;border-color:#285e49}
+ .shared-review-nav a:focus-visible{outline:3px solid #b28a48;outline-offset:2px}
+ body #sharedObservationView>.shared-review-section{padding:26px 30px;border-top:3px solid #c6b88f;scroll-margin-top:85px}
+ body #sharedObservationView>.shared-review-section>h2{display:flex;align-items:baseline;gap:13px;font-size:24px;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid #e2e7dc}
+ #sharedObservationView h2[data-section-number]::before{content:attr(data-section-number);font-family:'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:600;color:#806c43;letter-spacing:.06em;flex:none}
+ body #sharedObservationView dl>div{padding:10px 0;border-bottom:1px solid #edf0e8}
+ body #sharedObservationView dl>div:last-child{border-bottom:0}
+ body #sharedObservationView dt{margin:0 0 7px;color:#61725f;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+ body #sharedObservationView dd{font-size:15px;line-height:1.75;margin:0;color:#263e33}
+ body #sharedObservationView .shared-review-info>dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px}
+ body #sharedObservationView .shared-review-info>dl>div{min-width:0}
+ body #sharedObservationView .shared-entry{background:#f8f9f3;border:1px solid #dce4d7;border-radius:10px;padding:18px 20px;margin:14px 0}
+ body #sharedObservationView .shared-entry h3{font-family:Georgia,serif;font-size:19px;font-weight:400;margin:0 0 14px;color:#284c3d}
+ body #sharedObservationView .shared-rating dd{display:inline-block;border:1px solid #d0ddca;background:#edf3e7;padding:5px 13px;border-radius:18px;font-size:13px;font-weight:650}
+ body #sharedObservationView .shared-rating dd[data-rating='developing']{background:#f8f0da;border-color:#e4d4a5;color:#715a24}
+ body #sharedObservationView .shared-rating dd[data-rating='beginning']{background:#f9ece6;border-color:#e7c8ba;color:#844d37}
+ body #sharedObservationView #teacherSigning{border-top-color:#35664e;background:linear-gradient(125deg,#fffefb,#f0f5eb)}
+ body #sharedObservationView #teacherSigning label{font-size:13px;line-height:1.6;text-transform:none;letter-spacing:0}
+ body #sharedObservationView #teacherSigning input:not([type=checkbox]){min-height:42px;padding:10px 12px;max-width:100%;box-sizing:border-box}
+ body #sharedObservationView #teacherSigning .teacher-sign-confirm{padding:14px;background:#eaf0e3;border-radius:9px;align-items:flex-start}
+ body #sharedObservationView #teacherSigning input[type=checkbox]{margin-top:2px;min-height:18px}
+ .shared-review-footer{text-align:center;color:#71806e;font-size:11px;letter-spacing:.04em;padding:12px 0}
+ @media(max-width:600px){body #sharedObservationView{padding:16px 12px 30px}body #sharedObservationView>header{padding:26px 22px}body #sharedObservationView>header h1{font-size:30px;max-width:100%}body #sharedObservationView>header::after{right:-70px;opacity:.15}body #sharedObservationView>.shared-review-section{padding:20px 18px}body #sharedObservationView>.shared-review-section>h2{font-size:21px}body #sharedObservationView .shared-review-info>dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.shared-nav-label{display:none}}
+}
+@media screen{body #sharedObservationView>header{display:block;height:auto;min-height:0}}
+@media print{.shared-review-nav,.shared-section-number,.shared-review-footer,#sharedObservationView h2[data-section-number]::before{display:none!important}}
+
+

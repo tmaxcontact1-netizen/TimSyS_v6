@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import PrincipalEdPage from './PrincipalEdPage';
+import TptPage from './TptPage';
 import ModulePortalPage from './ModulePortalPage';
 import useAppStore from '../store/appStore';
 import { useAnyPermission } from '../utils/permissions';
@@ -14,7 +15,7 @@ function AppDashboard() {
   const [status, setStatus] = useState(null);
   const [error, setError] = useState(null);
   useEffect(() => {
-    if ((['principal-ed','principaled'].includes(appId) || (appId === 'builder' && canUseBuilder)) && window.electronAPI?.windows) {
+    if ((['principal-ed','principaled','tpt'].includes(appId) || (appId === 'builder' && canUseBuilder)) && window.electronAPI?.windows) {
       window.electronAPI.windows.popOut().catch(cause => setError(cause.message));
     }
   }, [appId,canUseBuilder]);
@@ -81,6 +82,7 @@ function AppDashboard() {
   };
 
   if (appId === 'principal-ed') return <PrincipalEdPage />;
+  if (appId === 'tpt') return <TptPage />;
   if (appId === 'builder') return canUseBuilder ? <ModulePortalPage /> : <div className="min-h-screen bg-timsys-dark flex items-center justify-center"><button onClick={() => navigate('/')} className="text-white">Builder access is restricted. Return to launcher.</button></div>;
   if (app?.supervised) {
     const state = status?.state || 'stopped';

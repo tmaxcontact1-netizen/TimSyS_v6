@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 const useAppStore = create((set, get) => ({
   apps: [
+    { appId: 'tpt', displayName: 'TPT', description: 'School planning, timetables, cover, duties and observations' },
     { appId: 'principal-ed', displayName: "Principal'Ed", description: 'School administration dashboard' },
     { appId: 'tradeed', displayName: "Trade'Ed", description: "Trading workspaces for Trade'Ed and Crypto'Ed", supervised: true },
     { appId: 'dressed', displayName: "Dress'Ed", description: 'Organise your wardrobe and plan suitable outfits', supervised: true },

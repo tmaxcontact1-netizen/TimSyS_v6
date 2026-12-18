@@ -1,0 +1,79 @@
+/* Studio visual identity. Screen only: printed reviews retain their existing layout. */
+@media screen {
+ :root{--ink:#203b35;--muted:#66766e;--teal:#245e54;--line:#dce3dc;--paper:#f4f3ee;--orange:#b28a48}
+ body{background:#f4f3ee;color:#203b35;font-family:'Segoe UI',Arial,sans-serif}
+ body #studioRoot{background:radial-gradient(ellipse at top right,#e5eee8 0,transparent 50%),#f4f3ee;min-height:100vh}
+ body .studio-header{background:#183e35;color:#f6f4eb;border-bottom:3px solid #b89a64;box-shadow:0 4px 18px #183e3514;padding:16px 22px;gap:16px}
+ body .studio-header .studio-brand{color:#f9f5e9;font-family:Georgia,serif;font-size:25px;letter-spacing:-.6px;font-weight:400;line-height:1.15;white-space:normal;max-width:160px;text-align:left}
+ body .studio-header nav{scrollbar-width:thin;scrollbar-color:#728e80 transparent;padding:3px 0 6px}
+ body .studio-header nav button{color:#e4eae3;border-radius:7px;padding:9px 12px;font-size:13px;font-weight:500;transition:background .15s,color .15s}
+ body .studio-header nav button:hover{background:#31554a;color:white}
+ body .studio-header nav button.active{background:#f0eadb;color:#173f34;box-shadow:0 1px 4px #0002}
+ body .studio-header>.small{color:#d3dfd5}
+ body .studio-header .button,body .studio-header .studio-notification-button{background:#244c40;border-color:#557365;color:#f4f4e9;box-shadow:none}
+ body .studio-header .button:hover,body .studio-header .studio-notification-button:hover{background:#365f50}
+ body .studio-shell>main{padding:28px 24px 48px}
+ body .studio-page-title{margin-bottom:24px;padding-bottom:17px;border-bottom:1px solid #d7ded4;align-items:center}
+ body .studio-page-title h1{font-family:Georgia,serif;font-weight:400;font-size:32px;letter-spacing:-.7px;color:#183e35;line-height:1.2;margin:0}
+ body .studio-card,body .shell .card,body #sharedObservationView>section{background:#fffefb;border:1px solid #dce3d9;border-radius:14px;box-shadow:0 3px 12px #223d3006;margin-bottom:20px}
+ body .studio-card h2{font-family:Georgia,serif;font-size:23px;font-weight:400;letter-spacing:-.3px;color:#214a3d;line-height:1.3}
+ body .studio-card h3{color:#294b40;font-weight:600}
+ body .studio-card>p{color:#5c7066;line-height:1.65}
+ body .protocol-grid{gap:20px}
+ body .protocol-grid>.studio-card{position:relative;overflow:hidden;padding:26px;border-top:4px solid #376b57;background:linear-gradient(125deg,#fffefb,#edf3ec)}
+ body .protocol-grid>.studio-card:nth-child(2){border-top-color:#b39a68;background:linear-gradient(125deg,#fffefb,#f4efe3)}
+ body .protocol-grid h2{font-size:27px;margin:12px 0}
+ body .eyebrow{font-size:10px;letter-spacing:.14em;color:#657767;font-weight:700;line-height:1.6}
+ body .button{border-radius:8px;border-color:#d2ddd2;background:#fffefb;color:#284f40;font-weight:600;box-shadow:0 1px 2px #183e3505;transition:background .15s,border-color .15s}
+ body .button:hover{background:#edf3ec;border-color:#97b29f}
+ body .button.primary{background:#285e49;border-color:#285e49;color:#fffdf5;box-shadow:0 2px 4px #20463218}
+ body .button.primary:hover{background:#194c38;border-color:#194c38}
+ body .studio-delete{color:#9b4541;border-color:#e5cfca;background:#fffaf7}
+ body .studio-record{background:#f6f8f2;border:1px solid #d9e3d5;border-radius:10px;padding:17px 18px;color:#24473a;transition:background .15s,border-color .15s}
+ body .studio-record:hover{background:#eaf2e7;border-color:#87aa94}
+ body .studio-record strong{font-weight:650;font-size:14px}
+ body .studio-record small{color:#66796a;line-height:1.6}
+ body .protocol-tag{border:1px solid #d1ddcc;border-radius:6px;background:#eaf0e5;color:#4c6555;font-size:11px;padding:6px 9px;line-height:1.4}
+ body .studio-card>summary,body .studio-card summary{color:#264d3e;font-weight:650;cursor:pointer}
+ body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),body select,body textarea{border-color:#d7dfd4;border-radius:7px;background:#fffefa;color:#263e33;box-shadow:inset 0 1px 2px #193c2903}
+ body input:focus,body select:focus,body textarea:focus{outline:2px solid #5c8c71;outline-offset:2px;border-color:#5c8c71}
+ body input[type=checkbox],body input[type=radio]{accent-color:#2d664c}
+ body label{color:#526a5c}
+ body .studio-table{border-color:#dce4d8}
+ body .studio-table th{background:#eaf0e5;color:#355541;font-weight:650;border-color:#d4dece}
+ body .studio-table td{border-color:#e3e8df}
+ body .studio-table tbody tr:nth-child(even){background:#f7f9f3}
+ body .studio-table tbody tr:hover{background:#edf3e9}
+ body dialog{background:#fffefb;border:1px solid #d5dfd0;border-radius:16px;box-shadow:0 24px 90px #183e3533}
+ body dialog::backdrop{background:#183e3559;backdrop-filter:blur(3px)}
+ body dialog .dialog-header{background:#eef2e8;border-bottom:1px solid #d9e0d3;padding:20px 24px}
+ body dialog .dialog-header h2{font-family:Georgia,serif;font-weight:400;color:#244b3a}
+ body dialog .dialog-body{padding:24px}
+ body .probation-toolbar{background:#f4f3ee;border-color:#d9e0d2}
+ body .probation-section{border-top:3px solid #b8cbb4}
+ body .workflow-toolbar{background:#f0f4e9;border:1px solid #d7e2ce;border-radius:10px;padding:14px 16px}
+ body .workflow-toolbar small{color:#61755f}
+ body .sidebar{background:#f2ecde;border-right-color:#d5daca}
+ body .shell>header{background:#faf9f3;border-bottom-color:#dce2d5}
+ body #sharedObservationView{background:#f4f3ee}
+ body #sharedObservationView>header{background:#183e35;color:#fff9ed;border-radius:14px;padding:24px}
+ body #sharedObservationView>header h1{font-family:Georgia,serif;font-weight:400}
+ body #studioLoading h1{font-family:Georgia,serif;font-weight:400;font-size:36px}
+ body #toast{background:#183e35;color:#fff9ed;border:1px solid #67816d;border-radius:10px;box-shadow:0 8px 30px #183e3526}
+ @media(max-width:750px){body .studio-shell>main{padding:20px 12px 32px}body .studio-header{padding:12px;gap:9px}body .studio-header .studio-brand{font-size:20px;max-width:110px}body .studio-page-title h1{font-size:27px}body .protocol-grid>.studio-card{padding:20px}body .studio-header .studio-notification-button{white-space:normal;max-width:125px;font-size:11px}}
+ @media(prefers-reduced-motion:reduce){body *,body *::before,body *::after{transition:none!important;scroll-behavior:auto!important}}
+}
+
+/* Pointed arcade motif inspired by Bahrain Bayan School's covered walkways.
+   Decorative vector geometry only; no campus photos or external asset requests. */
+@media screen {
+ body .studio-header .studio-brand{position:relative;padding-left:44px;max-width:202px;min-height:49px;display:flex;align-items:center}
+ body .studio-header .studio-brand::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:35px;height:49px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2235%22%20height%3D%2249%22%20viewBox%3D%220%200%2035%2049%22%3E%3Cpath%20d%3D%22M3%2046V23C3%2014%2010%207%2017.5%203C25%207%2032%2014%2032%2023V46M8%2046V24C8%2017%2013%2012%2017.5%209C22%2012%2027%2017%2027%2024V46M0%2047H35%22%20fill%3D%22none%22%20stroke%3D%22%23d5bf8c%22%20stroke-width%3D%221.5%22/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+ body .protocol-grid>.studio-card::after{content:"";position:absolute;inset:0 0 0 auto;width:48%;background-image:linear-gradient(90deg,#fffefb 0%,transparent 65%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22108%22%20height%3D%22148%22%20viewBox%3D%220%200%20108%20148%22%3E%3Cpath%20d%3D%22M9%20148V72C9%2044%2032%2022%2054%209C76%2022%2099%2044%2099%2072V148M17%20148V73C17%2049%2036%2031%2054%2018C72%2031%2091%2049%2091%2073V148%22%20fill%3D%22none%22%20stroke%3D%22%238c956f%22%20stroke-width%3D%221.4%22/%3E%3Cpath%20d%3D%22M0%20147H108%22%20stroke%3D%22%238c956f%22%20stroke-width%3D%221.4%22/%3E%3C/svg%3E");background-position:right bottom;background-size:auto,108px 148px;background-repeat:no-repeat,repeat-x;opacity:.17;pointer-events:none;z-index:0}
+ body .protocol-grid>.studio-card:nth-child(2)::after{background-size:auto,94px 130px;opacity:.21}
+ body .protocol-grid>.studio-card>*{position:relative;z-index:1}
+ body .studio-page-title{border-bottom-color:#c8cfba}
+ body .studio-card{box-shadow:0 3px 12px #61563106}
+ body .probation-section{border-top-color:#c6b88f}
+ @media(max-width:750px){body .studio-header .studio-brand{padding-left:30px;max-width:135px;font-size:18px}body .studio-header .studio-brand::before{width:24px;height:35px}body .protocol-grid>.studio-card::after{width:55%}}
+}

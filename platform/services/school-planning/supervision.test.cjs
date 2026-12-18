@@ -1,0 +1,31 @@
+'use strict';
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { createRuntime } = require('./runtime.cjs');
+const { SchoolPlanningSupervisor } = require('./supervision.cjs');
+test('weekly review registration persists and disabled schedules do not execute', async () => {
+  const actor = { id: 'schedule-admin', email: 'admin@timsys.local', permissions: ['admin:*'] };
+  const runtime = createRuntime({}, actor);
+  await runtime.invoke('configureWeeklyDutyReview', [2027, 'S1', true]);
+  assert.equal(runtime.state.triggers.length, 1);
+  const restarted = createRuntime(JSON.parse(JSON.stringify(runtime.state)), actor);
+  assert.equal(restarted.state.triggers[0].handler, 'prepareNextWeekDutyReview_');
+  const before = JSON.stringify(restarted.state);
+  restarted.runScheduled(new Date('2026-12-18T08:00:00Z'));
+  assert.equal(JSON.stringify(restarted.state), before);
+  await restarted.invoke('configureWeeklyDutyReview', [2027, 'S1', false]);
+  assert.equal(restarted.state.triggers.length, 0);
+});
+test('notification receipts prevent repeat sending and retain failures without silent retries', async () => {
+  let current = { revision: 1, state: { properties: { TIMSYS_OWNER: 'admin@timsys.local' }, triggers: [], outbox: [{ id: 'one', status: 'pending', args: [{ to: 'test@example.invalid' }] }] } };
+  const service = { load: () => structuredClone(current), audit() {}, db: { transaction: fn => fn(), query(sql, args) { assert.match(sql, /^UPDATE/); if (args[2] !== current.revision) return { changes: 0 }; current = { revision: current.revision + 1, state: JSON.parse(args[0]) }; return { changes: 1 }; } } };
+  let sends = 0;
+  const supervisor = new SchoolPlanningSupervisor(service, { send: async () => { sends++; } });
+  await supervisor.tick(); await supervisor.tick();
+  assert.equal(sends, 1); assert.equal(current.state.outbox[0].status, 'sent');
+  current.state.outbox.push({ id: 'two', status: 'pending', args: [] });
+  const failed = new SchoolPlanningSupervisor(service, { send: async () => { sends++; throw Error('Test SMTP unavailable'); } });
+  await failed.tick(); await failed.tick();
+  assert.equal(sends, 2); assert.equal(current.state.outbox[1].status, 'failed');
+  assert.match(current.state.outbox[1].error, /SMTP unavailable/);
+});

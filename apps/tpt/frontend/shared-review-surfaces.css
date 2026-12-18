@@ -1,0 +1,15 @@
+
+/* Quiet architectural surfaces around the evidence; screen only. */
+@media screen {
+ body.shared-observation-mode{background-color:#ebece2;background-image:radial-gradient(ellipse at top left,#dedfd0aa,transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 450'%3E%3Cg fill='none' stroke='%23889879' stroke-opacity='.09' stroke-width='1.4'%3E%3Cpath d='M24 450V200Q24 100 160 20Q296 100 296 200V450M44 450V205Q44 117 160 42Q276 117 276 205V450'/%3E%3C/g%3E%3C/svg%3E");background-size:auto,320px 450px;background-repeat:no-repeat,repeat;background-attachment:fixed}
+ body #sharedObservationView>.shared-review-section{background:linear-gradient(120deg,#fffdf6 0%,#f4f2e7 100%);border-color:#d6d9c6;border-top-color:#b8a879;box-shadow:0 4px 18px #37453409;padding:22px 28px;margin-bottom:18px}
+ body #sharedObservationView>.shared-review-section>h2{background:linear-gradient(90deg,#e6ebdc,#f1eee0);border-bottom:1px solid #d7ddca;border-radius:9px;padding:14px 18px;margin:-4px -10px 18px;position:relative;overflow:hidden}
+ body #sharedObservationView>.shared-review-section>h2::after{content:'';position:absolute;right:14px;bottom:-22px;width:65px;height:85px;border:1px solid #9caa822e;border-radius:50% 50% 0 0;transform:rotate(0deg);pointer-events:none}
+ body #sharedObservationView dl>div{border-bottom-color:#dce1d2}
+ body #sharedObservationView .shared-review-info>dl>div{background:#ffffff50;border:1px solid #dfe3d5;border-radius:8px;padding:12px 14px}
+ body #sharedObservationView .shared-rating{display:inline-block;vertical-align:top;min-width:160px;margin-right:20px;border-bottom:0}
+ body #sharedObservationView .shared-review-nav{background:#ebece2f5;border-color:#ced6c4;box-shadow:0 4px 10px #3d4b3507}
+ body #sharedObservationView .shared-review-footer{border-top:1px solid #cbd2be;margin-top:24px;padding-top:22px}
+ @media(max-width:600px){body #sharedObservationView>.shared-review-section{padding:20px 18px}body #sharedObservationView>.shared-review-section>h2{margin:-3px -6px 16px;padding:12px}body #sharedObservationView .shared-review-info>dl>div{padding:10px}body.shared-observation-mode{background-attachment:scroll}}
+}
+

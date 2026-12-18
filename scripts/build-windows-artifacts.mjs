@@ -32,5 +32,6 @@ async function run(script, args = []) {
   });
 }
 
+await run(join('..', '..', 'platform', 'scripts', 'build-tpt.cjs'));
 await run(join("node_modules", "vite", "bin", "vite.js"), ["build"]);
 await run(join("node_modules", "electron-builder", "out", "cli", "cli.js"), builderArguments);

@@ -1,0 +1,16 @@
+@media screen {
+ :root { --site-ink:#302044; --site-muted:#726181; --site-surface:#fff; --site-soft:#f0e8fb; --site-line:#d8c9e9; --site-focus:#8754bd; --site-accent:#70429d; --ink:#302044; --muted:#726181; --teal:#70429d; --line:#d8c9e9; --paper:#f7f3fc; --orange:#a375c8 }
+ body,body #studioRoot { background:#f7f3fc; color:#302044 }
+ :root { --site-paper:#f7f3fc; --site-green:#70429d; --site-action:#70429d; --site-gold:#a77acb }
+ #site-home .site-cards>.site-card,#site-home .site-cards>.site-card:nth-child(2) { border-top-color:#a77acb; background:linear-gradient(125deg,#fff,#f0e8fb) }
+ .site-heading { color:#38204f }
+ #site-menu a:hover,#site-menu a:focus-visible,#site-header .site-account button:not(:disabled):hover { background:#593576 }
+ body .studio-header,#site-header { background:#38204f; color:#fff; border-color:#a77acb }
+ body .studio-header nav button:hover { background:#593576 }
+ body .studio-header nav button.active { background:#efe4fa; color:#38204f }
+ body .studio-header .button,body .studio-header .studio-notification-button { background:#553371; border-color:#a77acb }
+ .button.primary,button.primary { background:#70429d; border-color:#70429d; color:#fff }
+ body .button.primary,#site-layout .pill.active,#site-header #site-menu button[aria-current="page"],#site-header .site-account button { background:#70429d; border-color:#a77acb; color:#fff }
+ body .button.primary:hover { background:#593576; border-color:#593576 }
+ #site-layout :is(.category-tiles,.portal-menu-tiles,.site-teacher-list) :is([aria-current="page"],[aria-pressed="true"]) { background:#efe4fa; border-color:#a77acb }
+}

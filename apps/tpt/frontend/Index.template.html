@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style><!-- source:portal-base.css --></style>
+  <style id="periodic-surface-theme"><!-- source:portal-theme.css --></style>
+</head>
+<body>
+  <header id="site-header">
+    <button id="site-brand" class="site-brand" type="button">The Periodic Table</button>
+    <nav id="site-menu" aria-label="Main menu"></nav>
+    <div class="site-account">
+      <button type="button" id="site-account" aria-label="Open account" aria-haspopup="dialog">Tim</button>
+      <button type="button" id="site-notifications" disabled>Click to refresh notifications</button>
+    </div>
+  </header>
+  <dialog id="site-account-dialog" class="schedule-dialog" aria-labelledby="site-account-title">
+    <h2 id="site-account-title">Account</h2>
+    <div id="production-storage-links"></div>
+    <form method="dialog"><button class="pill" type="submit">Close</button></form>
+  </dialog>
+  <div id="site-layout">
+  <main>
+    <div id="site-context"></div>
+    <section id="site-home" hidden aria-label="Home">
+      <div id="site-home-content"></div>
+    </section>
+    <section id="reports-view" class="panel" hidden aria-labelledby="reports-title">
+      <div class="toolbar"><h2 id="reports-title">Reports</h2>
+        <label>Report <select id="report-type">
+          <option value="timetable">Timetable checks</option><option value="cover">Cover</option>
+          <option value="staffing">Staffing</option><option value="teachers">Teacher workload</option>
+          <option value="rooms">Room use</option>
+        </select></label>
+      </div>
+      <div id="report-timetable" class="report-pane">
+        <label>Semester <select id="analysis-term"><option value="S1">Semester 1</option><option value="S2">Semester 2</option></select></label>
+      </div>
+      <div id="report-cover" class="report-pane" hidden><label>Semester <select id="cover-report-term">
+        <option value="1">Semester 1</option><option value="2">Semester 2</option></select></label></div>
+      <div id="report-staffing" class="report-pane" hidden></div>
+      <div id="report-teachers" class="report-pane" hidden>
+        <div class="form-row">
+          <label for="report-teacher-year">School year</label><select id="report-teacher-year"></select>
+          <label for="report-workload-view">View</label><select id="report-workload-view">
+            <option value="snapshot">Semester Snapshot</option><option value="week">Week By Week</option>
+          </select>
+        </div>
+        <div class="form-row" id="report-teacher-filters">
+          <label for="report-teacher-department">Department</label><select id="report-teacher-department"></select>
+          <label id="report-teacher-choice" for="report-department-teacher" hidden>Teacher
+            <select id="report-department-teacher"></select>
+          </label>
+        </div>
+        <section id="report-teacher-schedule" hidden aria-labelledby="report-teacher-schedule-title">
+          <div class="form-row">
+            <h3 id="report-teacher-schedule-title">Weekly timetable</h3>
+            <label>Semester <select id="report-teacher-term">
+              <option value="S1">Semester 1</option><option value="S2">Semester 2</option>
+            </select></label>
+          </div>
+          <p id="report-teacher-schedule-status" role="status"></p>
+          <div id="report-teacher-schedule-grid"></div>
+        </section>
+        <div id="teacher-workload-summary"></div>
+        <section id="teacher-weekly-workload" hidden>
+          <div class="form-row">
+            <label>Semester <select id="weekly-workload-term"><option value="S1">Semester 1</option><option value="S2">Semester 2</option></select></label>
+            <button type="button" class="pill" id="weekly-workload-prev">Previous Week</button>
+            <label>Week Of <input type="date" id="weekly-workload-date"></label>
+            <button type="button" class="pill" id="weekly-workload-next">Next Week</button>
+          </div>
+          <p id="weekly-workload-status" role="status"></p>
+          <div id="weekly-workload-grid"></div>
+        </section>
+      </div>
+      <div id="report-rooms" class="report-pane" hidden><div id="room-report-filters" class="form-row"></div></div>
+    </section>
+    <section id="students-view" class="panel" aria-labelledby="students-title" hidden>
+      <h2 id="students-title">Students</h2>
+      <div class="form-row">
+        <label for="students-year">School year</label> <select id="students-year"></select>
+      </div>
+      <p id="students-status" role="status"></p>
+      <p class="muted">Enter counts by class or by grade. Leave headcounts blank for projections that only have class counts.</p>
+      <div id="students-manifest" aria-label="Enrolment records"></div>
+      <dialog id="students-edit-dialog" class="schedule-dialog" aria-labelledby="students-edit-title">
+        <h2 id="students-edit-title">Edit enrolment</h2>
+        <p class="muted">Leave a count blank if it is unknown or the projection only uses class counts.</p>
+        <p id="students-edit-status" role="status"></p>
+        <form id="students-form"></form>
+      </dialog>
+    </section>
+    <section id="resources-view" class="panel" aria-labelledby="resources-title" hidden>
+      <div class="toolbar"><h2 id="resources-title">People manifest</h2>
+        <div class="choice"><label>School year <select id="resources-year"></select></label>
+          <button id="resources-add" class="pill" type="button" disabled>Add other staff</button>
+          <button id="resources-add-hr" class="pill" type="button" hidden>Add HR Emergency Cover</button></div>
+      </div>
+      <p id="resources-status" role="status"></p>
+      <div id="resources-staff"></div>
+    </section>
+    <dialog id="resources-dialog" class="schedule-dialog">
+      <form id="resources-form">
+        <h2 id="resources-edit-title">Staff preferences</h2>
+        <div class="form-row"><label>Name <input name="staffName" required maxlength="90"></label>
+          <label id="resources-role">Role <input name="job" maxlength="90"></label></div>
+        <div class="form-row">
+          <label>Grade preferences <select name="grades" multiple size="4"></select></label>
+          <label>Subject preferences <select name="subjects" multiple size="5"></select></label>
+          <label>Essential / Enriched <select name="level"><option value="?">Not entered</option><option value="">N/A</option>
+            <option>Essential</option><option>Enriched</option><option>Either</option></select></label>
+        </div>
+        <p class="muted">Hold Ctrl or Command to select multiple grades or subjects. Choose N/A when a preference does not apply.</p>
+        <p id="resources-edit-status" role="status"></p>
+        <div class="choice"><button id="resources-cancel" class="pill" type="button">Cancel</button>
+          <button class="pill" type="submit">Save staff record</button></div>
+      </form>
+    </dialog>
+    <dialog id="resources-hr-dialog" class="schedule-dialog"><form id="resources-hr-form">
+      <h2 id="resources-hr-title">HR Emergency Cover profile</h2>
+      <label>Name <input name="staffName" maxlength="80" required></label>
+      <div id="resources-hr-periods"></div>
+      <p id="resources-hr-status" role="status"></p>
+      <button id="resources-hr-cancel" class="pill" type="button">Close</button>
+      <button id="resources-hr-save" class="pill" type="submit">Save profile</button>
+    </form></dialog>
+    <section id="scheduler-view" class="panel" hidden aria-labelledby="scheduler-title">
+      <div class="toolbar">
+        <h2 id="scheduler-title">Timetable</h2>
+        <button id="schedule-build-new" class="pill site-primary-action" type="button">Build New Timetable</button>
+        <button id="schedule-year-limits" class="pill" type="button">Year Build Limits</button>
+        <button id="schedule-plan-transfer" class="pill" type="button">Export / Import Plan</button>
+      </div>
+      <div class="toolbar">
+        <div class="choice">
+          <label for="schedule-year">School year</label><select id="schedule-year"></select>
+          <label for="schedule-term">Semester</label><select id="schedule-term"><option value="S1">Semester 1</option><option value="S2">Semester 2</option></select>
+          <label for="schedule-draft">Timetable</label><select id="schedule-draft"><option value="">Main Timetable</option></select>
+          <button id="schedule-new-draft" class="pill" type="button">Save As New Draft</button>
+          <button id="schedule-delete-draft" class="pill" type="button" hidden>Delete Draft</button>
+        </div>
+        <div class="choice">
+          <button id="schedule-add" class="pill" type="button">Add lesson or meeting</button>
+          <button id="schedule-prepare" class="pill" type="button">Prepare lessons from Classes</button>
+          <button id="schedule-fill" class="pill" type="button">Fill empty slots</button>
+          <div class="choice timetable-tools" role="group" aria-label="Timetable tools">
+          <button id="schedule-setup" class="pill" type="button">Timetable Setup</button>
+          <button id="schedule-reflow" class="pill" type="button">Move unlocked lessons</button>
+          </div>
+          <button id="schedule-publish-cover" class="pill" type="button">Approve for Cover</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>View <select id="schedule-view-mode"><option value="master">Master timetable</option>
+          <option value="teacher">Teacher timetable</option><option value="class">Class timetable</option>
+          <option value="duty">Break Duty timetable</option></select></label>
+        <div id="schedule-master-filters" class="choice" role="group" aria-label="Master timetable filters">
+          <label><input type="checkbox" id="schedule-show-classes" checked> Classes</label>
+          <label><input type="checkbox" id="schedule-show-breaks"> Breaks</label>
+          <label><input type="checkbox" id="schedule-show-other"> Other commitments</label>
+        </div>
+        <label id="schedule-view-person" hidden><span id="schedule-view-label"></span> <select id="schedule-view-filter"></select></label>
+        <label id="schedule-commitment-label" hidden title="Share of scheduled periods. A break duty counts as half a period.">Show <select id="schedule-commitment"></select></label>
+        <output id="schedule-view-total"></output>
+      </div>
+      <p id="schedule-status" role="status"></p>
+      <section id="schedule-analysis" hidden aria-labelledby="analysis-title">
+        <h3 id="analysis-title" class="visually-hidden">Timetable analysis</h3>
+        <p id="analysis-status" role="status"></p>
+
+        <div id="analysis-comparison"></div>
+        <section id="analysis-methodology" class="portal-display">
+          <h3 class="portal-display-heading">Methodology and sources</h3>
+          <div id="analysis-methodology-content"></div>
+        </section>
+        <section aria-labelledby="analysis-evidence-title">
+          <h4 id="analysis-evidence-title" class="workflow-heading">Check results</h4>
+          <div class="form-row"><label for="analysis-plan">Timetable</label><select id="analysis-plan"></select>
+            <label for="analysis-rule">Check</label><select id="analysis-rule"></select>
+            <label for="analysis-result-filter">Show</label><select id="analysis-result-filter">
+              <option value="all">All results</option><option value="fail">Problems found</option>
+              <option value="unknown">Missing information</option><option value="pass">Passed</option>
+            </select></div>
+          <div id="analysis-check-method"></div>
+          <div id="analysis-evidence"></div>
+        </section>
+        <section class="portal-display"><h3 class="portal-display-heading">Change checks and scoring</h3><div id="analysis-rules"></div></section>
+      </section>
+      <div id="scheduler-grid"></div>
+      <section id="schedule-open" aria-labelledby="schedule-open-title"><h3 id="schedule-open-title" class="workflow-heading">Lessons and meetings without a time</h3><div id="schedule-queue"></div></section>
+    </section>
+    <dialog id="schedule-publish-dialog" class="schedule-dialog">
+      <form id="schedule-publish-form">
+        <h2>Approve this timetable for Cover</h2>
+        <p class="muted">Cover will use a saved copy for these dates. It will not use later draft edits.</p>
+        <div class="form-row"><label>First Sunday <input name="from" type="date" required></label>
+          <label>Last Thursday <input name="to" type="date" required></label></div>
+        <p id="schedule-publish-status" role="status"></p>
+        <div class="form-row"><button id="schedule-publish-cancel" class="pill" type="button">Cancel</button>
+          <button class="pill" type="submit">Approve timetable</button></div>
+      </form>
+    </dialog>
+    <dialog id="schedule-draft-dialog" class="schedule-dialog">
+      <form id="schedule-draft-form">
+        <h2>Save As New Draft</h2>
+        <label>Draft Name <input name="label" required maxlength="70"></label>
+        <div class="form-row"><label>Copy To School Year <select name="year"></select></label>
+          <label>Copy To Semester <select name="term"><option value="S1">Semester 01</option><option value="S2">Semester 02</option></select></label></div>
+        <label><input type="checkbox" name="blank"> Start With Empty Timetable (Keep Setup)</label>
+        <div id="schedule-draft-status" role="status"></div>
+        <div class="form-row"><button id="schedule-draft-cancel" class="pill" type="button">Cancel</button>
+          <button id="schedule-draft-save" class="pill" type="submit">Save Draft</button></div>
+      </form>
+    </dialog>
+    <dialog id="schedule-setup-dialog" class="schedule-dialog">
+      <form id="schedule-setup-form">
+        <h2 id="schedule-setup-title">Timetable Setup</h2>
+        <div id="schedule-setup-sections" class="form-row" aria-label="Setup sections" tabindex="-1"></div>
+        <section id="schedule-setup-rules" hidden></section>
+        <section id="schedule-setup-bells">
+        <div class="form-row"><label>Week starts <select id="schedule-week-start"></select></label></div>
+        <div id="schedule-day-checks" class="form-row" aria-label="School days"></div>
+        <div class="form-row"><label>Day to edit <select id="schedule-template"></select></label>
+          <label id="schedule-mode-label">Day uses <select id="schedule-mode">
+            <option value="regular">Usual school day</option><option value="short">Finish after a period</option>
+            <option value="custom">Set different times</option></select></label>
+          <label id="schedule-cutoff-label">Final period <select id="schedule-cutoff"></select></label>
+        </div>
+        <div class="form-row">
+          <label>Start <input id="schedule-clock-start" type="time"></label>
+          <label>Expected finish <input id="schedule-clock-end" type="time"></label>
+          <strong id="schedule-clock-result"></strong>
+        </div>
+        <div id="schedule-blocks"></div>
+        <div id="schedule-add-blocks" class="form-row">
+          <button type="button" class="pill" data-bell-type="period">Add period</button>
+          <button type="button" class="pill" data-bell-type="break">Add break</button>
+          <button type="button" class="pill" data-bell-type="transition">Add time between periods</button>
+        </div>
+        <button id="schedule-blank-bells" class="pill" type="button">Start A Custom Bell Template</button>
+        </section>
+        <div id="schedule-setup-status" role="status"></div>
+        <div class="form-row" style="position:sticky;bottom:0;background:var(--paper,#fff);padding-block:8px;z-index:1"><button id="schedule-setup-cancel" type="button" class="pill">Cancel</button>
+          <div id="schedule-setup-navigation" class="form-row" hidden></div>
+          <button id="schedule-setup-save" class="pill" type="submit">Save Setup</button></div>
+      </form>
+    </dialog>
+    <dialog id="schedule-entry-dialog" class="schedule-dialog">
+      <form id="schedule-entry-form">
+        <h2>Lesson or meeting</h2>
+        <div class="form-row">
+          <label>Type <select name="type"><option value="class">Lesson</option><option value="planning">Team planning</option>
+            <option value="meeting">Department meeting</option></select></label>
+          <label data-lesson-field>Grade <select name="grade"></select></label>
+          <label data-lesson-field>Subject <select name="subject"></select></label>
+          <label data-lesson-field>Class or group <select name="group"></select></label>
+          <label data-meeting-field>Meeting <select name="meeting"></select></label>
+        </div>
+        <div class="form-row"><label>Teacher <select name="teacher"></select></label>
+          <label>Room <select name="room"></select></label></div>
+        <div class="form-row"><label>Periods in a row <select name="duration"></select></label>
+          <label id="schedule-copies-label">Blocks to add <select name="copies"></select></label>
+          <label>Preference <select name="preference">
+            <option value="any">Any time</option><option value="beginning">Beginning of day</option>
+            <option value="middle">Middle of day</option><option value="end">End of day</option></select></label></div>
+        <div class="form-row"><label>Day <select name="day"></select></label>
+          <label>Start period <select name="start"></select></label>
+          <label><input name="locked" type="checkbox">Keep this time when moving lessons</label></div>
+        <p id="schedule-entry-status" role="status"></p>
+        <p id="schedule-weekly-allocation" class="muted"></p>
+        <div class="form-row"><button id="schedule-entry-delete" class="pill danger" type="button">Remove from timetable</button>
+          <button id="schedule-entry-cancel" class="pill" type="button">Cancel</button>
+          <button id="schedule-entry-repair" class="pill" type="button">Preview Move And Repair</button>
+          <button id="schedule-entry-save" class="pill" type="submit">Save to timetable</button></div>
+      </form>
+    </dialog>
+    <section id="rooms-view" class="panel" hidden aria-labelledby="rooms-title">
+      <h2 id="rooms-title">Room manifest</h2>
+      <p id="room-status" role="status"></p>
+      <section class="portal-display">
+        <h3 class="portal-display-heading">Weekly room use by subject</h3>
+        <p class="muted">Each half of a split PE or Art class counts as one room booking. Enter group sizes for Music, Drama and split Maths. Use the High School timetable to check when shared PE spaces are free.</p>
+        <div id="room-demand"></div>
+      </section>
+      <section class="portal-display">
+        <h3 class="portal-display-heading">Art, Music and Drama timetable check</h3>
+        <div id="room-arts-check"></div>
+        <p class="muted">Music and Drama run together for the same section in all 25 published periods in each semester. Their shared free double periods are Monday 5–6 and Tuesday 5–6. Farah and Filipa share only one free double, Monday 5–6. These times reflect staff commitments in the published timetable and still need checking against student and room availability.</p>
+      </section>
+      <div class="toolbar">
+        <div class="choice">
+          <label for="room-scenario">School Year</label>
+          <select id="room-scenario"><option value="current">2026–27</option><option value="2027">2027–28</option><option value="2028">2028–29</option><option value="2029">2029–30</option><option value="2030">2030–31</option><option value="2031">2031–32</option></select>
+          <label for="room-term">Semester</label>
+          <select id="room-term"><option value="S1">Semester 1</option><option value="S2">Semester 2</option></select>
+          <label for="room-timing">Timetable to use</label><select id="room-timing">
+            <option value="published">Published timetable</option><option value="draft">Saved draft timetable</option>
+          </select>
+        </div>
+        <button id="room-add" class="pill" type="button">Add a room or space</button>
+      </div>
+      <section class="portal-display"><h3 class="portal-display-heading">Room bookings by day and period</h3><div id="room-heatmap"></div></section>
+      <section id="room-manifest-pane" aria-labelledby="room-inventory-title">
+        <h3 id="room-inventory-title" class="workflow-heading">All spaces</h3>
+        <label>Find a space <input id="room-search" type="search" placeholder="Name, location, subject or staff"></label>
+        <select id="room-building-filter" hidden aria-label="Room location">
+          <option value="">All locations</option><option>MS1</option><option>MS2/1</option><option>MS2/2</option><option value="other">Other spaces</option>
+        </select>
+        <div id="room-inventory"></div>
+      </section>
+      <section id="room-week-pane" aria-label="Room timetable" hidden><div id="room-record"></div></section>
+      <section id="room-assignment-pane" aria-labelledby="room-allocations-title">
+        <h3 id="room-allocations-title" class="workflow-heading">Assign rooms to classes</h3>
+        <label for="room-subject">Subject</label> <select id="room-subject"></select>
+        <div id="room-allocations"></div>
+      </section>
+      <section class="portal-display"><h3 class="portal-display-heading">Room availability and walking times</h3><div id="room-settings"></div></section>
+    </section>
+    <dialog id="room-dialog">
+      <form id="room-form">
+        <h2>Room or space</h2>
+        <div class="form-row"><label>Name <input name="name" type="text" required maxlength="90"></label>
+          <label>Location <input name="location" type="text" maxlength="90" list="room-location-choices"></label>
+          <datalist id="room-location-choices"><option value="MS1" label="Standalone building"></option><option value="MS2/1" label="MS2 Pod 1"></option>
+            <option value="MS2/2" label="MS2 Pod 2"></option><option value="Portacabin"></option><option value="Admin building"></option>
+            <option value="Gym"></option><option value="Outdoor"></option><option value="Shared"></option></datalist></div>
+        <div class="form-row">
+          <label>Use <select name="use"><option value="">Unconfirmed</option><option>Classroom</option><option>Lab</option>
+          <option>Specialist classroom</option><option>Sports space</option><option>Staff room</option>
+          <option>Office</option><option>Storage</option><option>Other</option></select></label>
+          <label>Side room of <select name="parentRoom"></select></label></div>
+        <div class="form-row"><label>Usual subject <input name="subject" type="text" maxlength="90"></label>
+          <label>Department <input name="department" type="text" maxlength="90" placeholder="Defaults to usual subject"></label>
+          <label>Usual staff <input name="holder" type="text" maxlength="120"></label>
+          <label>Most students allowed <input name="capacity" type="number" min="1" max="500"></label></div>
+        <div class="form-row"><label>Comfortable class size <input name="practical" type="number" min="1" max="500"></label>
+          <label><input name="shared" type="checkbox"> Shared resource</label>
+          <label><input name="teaching" type="checkbox"> Used for teaching</label>
+          <label>Notes <input name="note" type="text" maxlength="500"></label></div>
+        <p id="room-form-status" role="status"></p>
+        <div class="form-row"><button id="room-cancel" class="pill" type="button">Cancel</button>
+          <button id="room-save" class="pill" type="submit">Save room</button></div>
+      </form>
+    </dialog>
+    <div id="cover-view" class="panel" hidden>
+  <section aria-labelledby="cover-inputs">
+    <div class="head"><h2 id="cover-inputs">Teacher Cover</h2><button id="cover-open-review" class="pill" type="button">Review drafts</button></div>
+    <form id="cover-form">
+      <div class="cover-tiles">
+        <div class="cover-tile">
+          <h3>When</h3>
+          <div class="row">
+            <label>Cover date<input id="cover-date" type="date" required></label>
+            <input id="cover-week" type="hidden">
+            <label>Semester<select id="cover-semester"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></label>
+          </div>
+          <span id="cover-week-label" class="muted"></span>
+        </div>
+        <div class="cover-tile"><h3>Leave requests</h3>
+          <button type="button" id="cover-open-leave" class="pill">Open Google Form</button>
+          <button type="button" id="cover-open-balances" class="pill">Deficit and surplus</button>
+        </div>
+      </div>
+      <div class="cover-tile cover-absence-tile">
+        <div class="head"><h3>Absences</h3><button class="pill" type="button" id="cover-add" disabled>+ Add absence</button></div>
+        <div id="cover-absences"></div>
+      </div>
+      <section id="cover-setup" class="planning-section portal-display">
+        <h3 class="portal-display-heading">Cover setup</h3>
+        <div class="cover-tiles">
+          <div class="cover-tile">
+            <h3>Exclude for this date</h3>
+            <div class="row"><label>Staff member <select id="cover-exclude-teacher" disabled></select></label>
+              <button class="pill" type="button" id="cover-exclude-add" disabled>Exclude</button></div>
+            <div class="row" id="cover-exclusions" aria-live="polite"></div>
+          </div>
+          <div class="cover-tile">
+            <h3>Add a cover provider</h3>
+            <div class="row"><label>Full name <input id="cover-helper-name" maxlength="80"></label>
+              <button class="pill" type="button" id="cover-helper-add">Add person</button></div>
+            <div class="row" id="cover-helpers" aria-live="polite"></div>
+            <label class="cover-check"><input id="cover-auto-helpers" type="checkbox" disabled> Use outside helpers for open lessons</label>
+          </div>
+        </div>
+        <div id="cover-setup-fields"></div>
+        <div id="cover-deficit-policy"></div>
+      </section>
+      <div class="cover-submit">
+        <label>Cover profile <select id="cover-profile"><option value="productive">Productive</option><option value="deficit">Deficit</option></select></label>
+        <label class="cover-check"><input id="cover-combine-pe" type="checkbox"> Combine matching PE halves</label>
+        <button class="pill cover-primary" id="cover-build" disabled>Find cover</button>
+      </div>
+    </form>
+  </section>
+  <p class="status" id="cover-status" role="status" aria-live="polite">Loading planner…</p>
+  <section id="cover-proposal" hidden aria-labelledby="cover-proposal-title">
+    <div class="head"><h2 id="cover-proposal-title">Suggested cover</h2><button class="pill cover-primary" id="cover-confirm" disabled>Review and confirm</button></div>
+    <div class="scroll" id="cover-assignments"></div>
+    <div class="scroll" id="cover-duty-assignments" hidden></div>
+  </section>
+  <section id="cover-loads" hidden class="portal-display"><h3 class="portal-display-heading">Teaching and cover this week</h3><div class="scroll" id="cover-load-table"></div></section>
+  <section aria-labelledby="cover-history-title"><div class="head"><h2 id="cover-history-title">Cover history for this week</h2><button id="cover-refresh" disabled>Refresh history</button><button type="button" id="cover-open-compensation" class="pill">Teaching compensation</button></div><div class="scroll" id="cover-history"></div></section>
+  <dialog id="cover-compensation" class="schedule-dialog"><h2>Weekly teaching compensation</h2>
+    <p>Verify the regular teaching periods actually worked. Completed lesson cover comes from the reviewed credits register.</p>
+    <div id="cover-compensation-results" class="scroll" aria-live="polite"></div>
+    <form method="dialog"><button class="pill">Close</button></form>
+  </dialog>
+  <section id="cover-operations" hidden class="portal-display">
+    <h3 class="portal-display-heading">Manage cover records</h3>
+    <p class="muted" id="cover-source-note"></p>
+    <div class="row">
+      <label>Records <select id="cover-record-type">
+        <option>Absences</option><option>Availability</option><option>Teachers</option><option>Timetable</option><option>Cover log</option>
+      </select></label>
+      <label id="cover-record-teacher-label">Teacher <select id="cover-record-teacher"></select></label>
+      <button class="pill" type="button" id="cover-record-add">Add record</button>
+    </div>
+    <div class="scroll" id="cover-records"></div>
+  </section>
+  <section id="cover-analytics" aria-label="Cover report" hidden>
+    <form id="cover-analytics-form">
+      <div class="row">
+        <label>From <input id="cover-analytics-from" type="date" required></label>
+        <label>To <input id="cover-analytics-to" type="date" required></label>
+        <button class="pill" type="submit">Run report</button>
+      </div>
+    </form>
+    <div id="cover-analytics-results" aria-live="polite"></div>
+  </section>
+
+<dialog id="cover-review"><form method="dialog"><h2>Confirm cover assignments</h2><p id="cover-review-text"></p><ul id="cover-warnings" hidden></ul>
+  <label id="cover-over27-field" hidden><input id="cover-over27-consent" type="checkbox"> Each teacher accepted their listed above-limit lessons and I’ll arrange compensation.</label>
+  <div class="row"><button value="cancel" formnovalidate autofocus>Cancel</button><button class="pill cover-primary" value="confirm">Confirm cover</button></div>
+</form></dialog>
+<dialog id="cover-replace-dialog" class="schedule-dialog" aria-labelledby="cover-replace-title">
+  <form id="cover-replace-form">
+    <h2 id="cover-replace-title">Change confirmed cover</h2>
+    <p id="cover-replace-lesson"></p>
+    <div class="form-row">
+      <label>Replacement teacher <select id="cover-replace-teacher" required></select></label>
+      <label><input id="cover-replace-department" type="checkbox"> Keep in department</label>
+      <label>Reason (optional) <input id="cover-replace-note" maxlength="240"></label>
+    </div>
+    <p id="cover-replace-rules" class="muted"></p>
+    <label><input id="cover-replace-over27" type="checkbox"> If this takes the teacher above 27 teaching periods, they accepted and I’ll arrange compensation.</label>
+    <div id="cover-replace-changes"></div>
+    <p id="cover-replace-status" role="status"></p>
+    <div class="form-row"><button id="cover-replace-cancel" type="button" class="pill">Cancel</button>
+      <button id="cover-replace-save" type="submit" class="pill cover-primary">Save change</button></div>
+  </form>
+</dialog>
+<dialog id="cover-record-dialog" class="schedule-dialog"><form id="cover-record-form">
+  <h2 id="cover-record-title"></h2><div id="cover-record-fields" class="form-row"></div>
+  <p id="cover-record-status" role="status"></p>
+  <div class="form-row"><button type="button" id="cover-record-cancel" class="pill">Cancel</button>
+    <button type="submit" class="pill">Save record</button></div>
+</form></dialog>
+    </div>
+    <section id="teacher-view" hidden aria-labelledby="teacher-view-title">
+      <div class="toolbar panel">
+        <h2 class="site-heading" id="teacher-view-title">Teachers</h2>
+        <div class="choice">
+          <label for="teacher-year">School year</label>
+          <select id="teacher-year"></select>
+        </div>
+      </div>
+      <p id="teacher-status" role="status"></p>
+      <p id="teacher-empty" hidden>Set up this school year in Class allocations to edit its teacher list.</p>
+      <div id="teacher-profile"></div>
+      <section id="teacher-stats" class="panel" hidden aria-labelledby="teacher-stats-title">
+        <h2 id="teacher-stats-title">Teacher totals</h2>
+        <div id="teacher-stats-summary"></div>
+        <div id="teacher-stats-grid" class="workforce-table"></div>
+      </section>
+    </section>
+    <section id="workforce" class="panel" hidden aria-labelledby="workforce-heading">
+      <div class="toolbar">
+        <h2 id="workforce-heading">Staffing overview</h2>
+        <div class="choice">
+          <label for="workforce-year">School year</label>
+          <select id="workforce-year"></select>
+          <button id="workforce-refresh" class="pill" type="button">Refresh staffing</button>
+        </div>
+      </div>
+      <p id="workforce-status" role="status"></p>
+      <div id="staffing-planning"></div>
+      <section aria-labelledby="staffing-needs-title"><h3 id="staffing-needs-title" class="workflow-heading">Staffing needs</h3>
+        <div id="workforce-requirements"></div>
+        <div id="workforce-requests"></div>
+      </section>
+      <section class="portal-display"><h3 class="portal-display-heading">Planning assumptions</h3><div id="workforce-inputs"></div></section>
+      <div id="workforce-brief"></div>
+      <div id="workforce-summary"></div>
+      <div id="workforce-details"></div>
+      <div id="workforce-audit"></div>
+    </section>
+    <dialog id="analytics-input-dialog" class="schedule-dialog">
+      <form id="analytics-input-form">
+        <h2 id="analytics-input-title"></h2><div id="analytics-input-fields" class="form-row"></div>
+        <p id="analytics-input-status" role="status"></p>
+        <div class="form-row"><button id="analytics-input-cancel" class="pill" type="button">Cancel</button>
+          <button class="pill" type="submit">Save</button></div>
+      </form>
+    </dialog>
+    <div id="planner-view" hidden>
+    <h2 class="site-heading">Class allocations</h2>
+    <div class="toolbar">
+      <div class="choice">
+        <label for="allocation-year">School year</label>
+        <select id="allocation-year"></select>
+        <button id="manage-school-years" class="pill" type="button">Manage School Years</button>
+        <button id="manage-school-structure" class="pill" type="button">Manage Grades And Semesters</button>
+        <button id="duplicate-year" class="pill" type="button" hidden>Set up next year</button>
+        <button id="edit-teaching-rules" class="pill" type="button" hidden>Edit teaching rules</button>
+      </div>
+      <div id="terms" class="choice" aria-label="Semester"></div>
+      <div id="grades" class="choice" aria-label="Grade filter"></div>
+      <div id="add-class-controls" class="choice" hidden>
+        <select id="add-class-grade" aria-label="Grade for new class">
+          <option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option>
+        </select>
+        <button id="add-class" class="pill" type="button">Add class</button>
+      </div>
+      <div class="choice">
+        <button id="copy-semester-allocations" class="pill" type="button" hidden>Copy Semester 1 To Semester 2</button>
+        <button id="refresh" class="pill" type="button">Refresh</button>
+      </div>
+    </div>
+    <dialog id="school-years-dialog" class="schedule-dialog" aria-labelledby="school-years-title">
+      <h2 id="school-years-title">Manage School Years</h2>
+      <div id="school-years-editor"></div>
+      <div id="school-years-status" role="status"></div>
+      <button id="school-years-close" class="pill" type="button">Close</button>
+    </dialog>
+    <dialog id="school-structure-dialog" class="schedule-dialog" aria-labelledby="school-structure-title">
+      <h2 id="school-structure-title">Manage Grades And Semesters</h2>
+      <div id="school-structure-editor"></div>
+      <div id="school-structure-status" role="status"></div>
+      <button id="school-structure-close" class="pill" type="button">Close</button>
+    </dialog>
+    <nav id="subjects" class="category-tiles subjects" aria-label="Subjects"></nav>
+    <section id="planning-settings-page" class="panel portal-display" hidden></section>
+    <section id="directory" class="panel">
+      <div class="form-row">
+        <label for="teacher-list">Teacher</label><select id="teacher-list"></select>
+        <label for="teacher-name">Name</label><input id="teacher-name" type="text" maxlength="80">
+        <button id="save-name" class="pill" type="button">Save name</button>
+        <button id="new-teacher" class="pill" type="button">Add new teacher</button>
+        <button id="delete-teacher" class="pill danger" type="button">Delete teacher</button>
+      </div>
+      <div class="form-row" id="restore-row" hidden>
+        <label for="deleted-teachers">Deleted teachers</label><select id="deleted-teachers"></select>
+        <button id="restore-teacher" class="pill" type="button">Restore teacher</button>
+      </div>
+      <div class="form-row">
+        <label for="transfer-from">Transfer from</label><select id="transfer-from"></select>
+        <label for="transfer-to">Transfer to</label><select id="transfer-to"></select>
+        <button id="transfer-teacher" class="pill" type="button">Transfer both semesters</button>
+        <button id="swap-teachers" class="pill" type="button">Swap both semesters</button>
+      </div>
+      <div class="form-row">
+        <label for="teacher-subject">Subject</label><select id="teacher-subject"></select>
+        <button id="add-subject" class="pill" type="button">Add selected teacher to subject</button>
+        <button id="remove-subject" class="pill danger" type="button">Remove selected teacher from subject</button>
+      </div>
+      <p class="muted">Delete removes a teacher from the active list and keeps their existing assignments. Transfer is optional and applies to both semesters.</p>
+    </section>
+    <dialog id="swap-dialog">
+      <form method="dialog">
+        <h2>Swap teacher assignments</h2>
+        <p id="swap-summary"></p>
+        <button class="pill" value="cancel" autofocus>Cancel</button>
+        <button class="pill danger" value="swap">Swap both semesters</button>
+      </form>
+    </dialog>
+    <dialog id="group-dialog">
+      <form method="dialog">
+        <h2 id="group-title">Combine teaching groups</h2>
+        <label>Semester <select id="group-term"><option value="S1">Semester 1</option><option value="S2">Semester 2</option><option value="both">Both semesters</option></select></label>
+        <div class="form-row">
+          <label>Group <select id="group-first"></select></label>
+          <label id="group-second-label">Combine with <select id="group-second"></select></label>
+        </div>
+        <p id="group-note" class="muted"></p>
+        <div class="form-row">
+          <button class="pill" value="cancel" autofocus>Cancel</button>
+          <button class="pill" id="group-apply" value="apply">Apply</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="subject-groups-dialog">
+      <form id="subject-groups-form">
+        <h2 id="subject-groups-title"></h2>
+        <div class="form-row">
+          <label>Grade <select id="subject-groups-grade"><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
+          <label>Semester <select id="subject-groups-term"><option value="S1">Semester 1</option><option value="S2">Semester 2</option></select></label>
+          <label>Groups <input id="subject-groups-count" type="number" min="1" max="30" value="6"></label>
+          <button id="subject-groups-resize" class="pill" type="button">Set number of groups</button>
+        </div>
+        <p class="muted">A draft leaves your homeroom assignments and totals as they are.</p>
+        <label><input id="subject-groups-active" type="checkbox"> Use these groups for staffing, rooms and the timetable this semester</label>
+        <div id="subject-groups-rows" class="scroll"></div>
+        <p id="subject-groups-status" role="status"></p>
+        <div class="form-row">
+          <button id="subject-groups-close" class="pill" type="button">Close</button>
+          <button id="subject-groups-save" class="pill" type="submit">Save subject groups</button>
+        </div>
+      </form>
+    </dialog>
+    <p id="message" role="status" aria-live="polite">Loading allocations…</p>
+    <dialog id="teaching-rules-dialog" class="schedule-dialog" aria-label="Edit teaching rules" style="width:min(96vw,76rem);max-height:90vh;overflow:auto">
+      <h2 id="edit-teaching-rules-title">Edit teaching rules</h2>
+      <div id="edit-teaching-rules-content"></div>
+    </dialog>
+    <section id="empty-year" class="panel" aria-labelledby="empty-year-title" hidden>
+      <div class="section-heading">
+        <h2 id="empty-year-title">Set up this school year</h2>
+        <div id="year-setup-content"></div>
+      </div>
+    </section>
+    <div id="allocation-workspace" class="workspace">
+      <section class="panel" aria-labelledby="heading">
+        <div class="section-heading">
+          <h2 id="heading">Class assignments</h2>
+          <p id="allocation-contact-total" class="allocation-contact-total"></p>
+          <div id="all-teacher-filter" class="form-row" hidden>
+            <label for="all-teacher">Teacher</label><select id="all-teacher"></select>
+          </div>
+          <p id="progress"></p>
+          <div id="subject-clear"></div>
+        </div>
+        <div id="grid" class="scroll"></div>
+      </section>
+      <aside id="allocation-workload" class="panel" aria-labelledby="allocation-workload-heading" hidden>
+        <h3 id="allocation-workload-heading" class="section-heading"></h3>
+        <div id="allocation-workload-records"></div>
+      </aside>
+      <section id="duty-summary" class="panel" aria-labelledby="duty-summary-title" hidden></section>
+    </div>
+    </div>
+  </main>
+  </div>
+  <script><!-- source:numeric-display.js --><!-- source:portal-core.js --><!-- source:workload.js --><!-- source:observation-host.js --><!-- source:classes-and-people.js --><!-- source:rooms.js --><!-- source:timetable-classes.gs --><!-- source:timetable-rule-audit.js --><!-- source:timetable-audit.js --><!-- source:timetable-options.js --><!-- source:timetable-and-reports.js --><!-- source:cover-and-navigation.js --></script>
+<script>installNumericDisplay(document.body);</script>
+</body>
+</html>

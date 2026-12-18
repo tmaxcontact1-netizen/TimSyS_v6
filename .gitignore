@@ -28,3 +28,6 @@ data/*.sqlite-wal
 # Local verification, backups and generated release artifacts.
 /verification-local/
 /.verification/
+/apps/launcher/public/tpt/
+/platform/services/school-planning/runtime/
+**/__pycache__/

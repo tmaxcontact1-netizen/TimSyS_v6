@@ -543,7 +543,7 @@ function createServer() {
       }
       var body = {};
       if (['POST', 'PUT', 'PATCH', 'DELETE'].indexOf(method) !== -1) {
-        body = await readBody(req, pathname === '/nervous-breakdown/import' ? 16 * 1024 * 1024 : pathname.indexOf('/documents/') === 0 ? 14 * 1024 * 1024 : 1024 * 1024);
+        body = await readBody(req, pathname === '/nervous-breakdown/import' ? 16 * 1024 * 1024 : pathname.indexOf('/documents/') === 0 ? 14 * 1024 * 1024 : /^\/api\/timsys\/v1\/apps\/(?:tpt|principaled)\/shared\/school-planning\/1\.0\.0\/rpc$/.test(pathname) ? 8 * 1024 * 1024 : 1024 * 1024);
       }
 
       if (!sanitizationMiddleware(req)) return;

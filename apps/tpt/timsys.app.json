@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1, "id": "tpt", "name": "TPT", "version": "1.0.0", "kind": "frontend",
+  "entry": "dist/frontend/index.html",
+  "backend": {"owner": "timsys", "serviceId": "school-planning", "version": "1.0.0", "contract": "platform/services/school-planning/contract.json"}
+}

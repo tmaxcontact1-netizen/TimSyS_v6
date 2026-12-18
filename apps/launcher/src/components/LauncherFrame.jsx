@@ -5,7 +5,7 @@ import {WorkspaceBar} from '../../../shared-ui/react/index.js';
 export default function LauncherFrame({children}){
   const location=useLocation(),navigate=useNavigate();
   // Principal’Ed supplies its own workspace bar in both embedded and pop-out modes.
-  if(['/app/principaled','/app/principal-ed','/app/builder','/modules'].includes(location.pathname)||location.pathname.endsWith('/modules'))return children;
+  if(['/app/principaled','/app/principal-ed','/app/tpt','/app/builder','/modules'].includes(location.pathname)||location.pathname.endsWith('/modules'))return children;
   const assistant=settings=>{
     const bridge=window.electronAPI?.assistant;
     if(bridge)return settings?bridge.openSettings():bridge.open();

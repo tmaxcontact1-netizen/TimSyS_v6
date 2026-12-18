@@ -1,0 +1,7 @@
+
+/* Shared comment backgrounds: decorative arches, no external assets. */
+@media screen {
+ body #sharedObservationView .shared-comment-box{display:block;padding:18px 22px!important;margin:8px 0 12px!important;border:1px solid #dce3d5;border-left:3px solid #b9aa7e;border-radius:10px;background-color:#f3f5ed;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 150'%3E%3Cg fill='none' stroke='%237d916e' stroke-opacity='.14' stroke-width='1.4'%3E%3Cpath d='M10 150V70Q10 38 50 10Q90 38 90 70V150M19 150V72Q19 45 50 22Q81 45 81 72V150M110 150V70Q110 38 150 10Q190 38 190 70V150M119 150V72Q119 45 150 22Q181 45 181 72V150M210 150V70Q210 38 250 10'/%3E%3C/g%3E%3C/svg%3E");background-position:right bottom;background-size:240px 150px;background-repeat:no-repeat;color:#263e33;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+ @media(max-width:600px){body #sharedObservationView .shared-comment-box{padding:15px 16px!important;background-size:180px 113px}}
+}
+

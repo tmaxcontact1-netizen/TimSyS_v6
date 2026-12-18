@@ -1,4 +1,9 @@
 import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),errors=[];
 for(const app of ['dressed','researched','tradeed']){const dir=path.join(root,'apps',app),manifest=JSON.parse(fs.readFileSync(path.join(dir,'timsys.app.json'))),pkg=JSON.parse(fs.readFileSync(path.join(dir,'package.json')));for(const item of ['src','scripts','migrations','config','cv_service'])if(fs.existsSync(path.join(dir,item)))errors.push(app+' retains backend '+item);if(manifest.processes||manifest.kind!=='frontend')errors.push(app+' hosts processes');for(const dep of ['pg','sharp','tesseract.js','grammy','@solana/kit'])if(pkg.dependencies?.[dep])errors.push(app+' hosts backend dependency '+dep);if(!fs.existsSync(path.join(root,'platform/services',app,'contract.json')))errors.push(app+' missing central contract');}
+const tpt=JSON.parse(fs.readFileSync(path.join(root,'apps/tpt/timsys.app.json')));
+if(tpt.kind!=='frontend'||tpt.processes)errors.push('TPT hosts backend processes');
+for(const folder of ['server','solver','solvers','migrations','backend'])if(fs.existsSync(path.join(root,'apps/tpt',folder)))errors.push('TPT retains backend '+folder);
+const planning=JSON.parse(fs.readFileSync(path.join(root,'platform/services/school-planning/contract.json')));
+if(planning.owner!=='timsys'||!['tpt','principaled'].every(id=>planning.apps.includes(id)))errors.push('School planning must be TimSyS-owned and shared');
 const launcher=fs.readdirSync(path.join(root,'apps/launcher/electron'));if(launcher.length!==1||launcher[0]!=='main.cjs')errors.push('Launcher retains native implementation');if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}else console.log('All app backend source, jobs, migrations, provider transports and native lifecycle implementations are TimSyS-owned.');

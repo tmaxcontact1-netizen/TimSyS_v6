@@ -15,7 +15,13 @@ function workspaceMenu({ back, launcher, assistant, settings, popOut, close, can
 }
 function popoutTarget(address, launcherAddress) {
   const url = new URL(address), launcher = new URL(launcherAddress);
-  if (url.username || url.password || url.origin !== launcher.origin || !/^\/(?:app\/(?:principal-?ed|builder)(?:\/|$)|modules(?:\/|$)|app\/[^/]+\/modules(?:\/|$))/.test(url.pathname)) throw new Error('Open a workspace before opening it in a separate window.');
+  if (url.username || url.password || url.origin !== launcher.origin || !/^\/(?:app\/(?:principal-?ed|builder|tpt)(?:\/|$)|modules(?:\/|$)|app\/[^/]+\/modules(?:\/|$))/.test(url.pathname)) throw new Error('Open a workspace before opening it in a separate window.');
   return url.href;
 }
-module.exports = { workspaceMenu, popoutTarget };
+function workspaceAppId(address) {
+  const pathname = new URL(address).pathname;
+  if (/^\/app\/principal-?ed(?:\/|$)/.test(pathname)) return 'principal-ed';
+  if (/^\/app\/tpt(?:\/|$)/.test(pathname)) return 'tpt';
+  return 'builder';
+}
+module.exports = { workspaceMenu, popoutTarget, workspaceAppId };

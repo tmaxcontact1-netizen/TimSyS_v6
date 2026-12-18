@@ -15,7 +15,7 @@ const { AiCredentialVault } = require('./ai-credential-vault.cjs');
 const { UpdateManager } = require('./update-manager.cjs');
 const { AppWindowRegistry } = require('./app-window-registry.cjs');
 const { AssistantPanels } = require('./assistant-panel.cjs');
-const { workspaceMenu, popoutTarget } = require('./workspace-menu.cjs');
+const { workspaceMenu, popoutTarget, workspaceAppId } = require('./workspace-menu.cjs');
 const { appWindowTitle, launcherWindowTitle, bindWindowTitle } = require('./window-title.cjs');
 const { testConnection } = require('./assistant-connection.cjs');
 const { ChatGptPlan } = require('./chatgpt-plan.cjs');
@@ -286,11 +286,11 @@ async function openWorkspaceWindow(senderWindow) {
   const target = popoutTarget(senderWindow.webContents.getURL(), app.isPackaged ? platformUrl : 'http://localhost:5173');
   const existing = workspaceWindows.get(target);
   if (existing && !existing.isDestroyed()) { await mainWindow.loadURL(new URL('/', target).href); if (existing.isMinimized()) existing.restore(); existing.show(); existing.focus(); return { opened: true }; }
-  const window = new BrowserWindow({ width: 1440, height: 900, minWidth: 900, minHeight: 640, show: false, backgroundColor: '#171222', title: /^\/app\/principal-?ed/.test(new URL(target).pathname) ? 'Principal’Ed · TimSyS' : 'Builder · TimSyS',
+  const window = new BrowserWindow({ width: 1440, height: 900, minWidth: 900, minHeight: 640, show: false, backgroundColor: '#171222', title: appWindowTitle(workspaceAppId(target)),
     webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, preload: path.join(__dirname, 'preload.cjs') } });
   workspaceWindows.set(target, window);
-  bindWindowTitle(window, appWindowTitle(/^\/app\/principal-?ed/.test(new URL(target).pathname) ? 'principal-ed' : 'builder'));
-  installWorkspaceMenu(window, /^\/app\/principal-?ed/.test(new URL(target).pathname) ? 'principal-ed' : 'builder');
+  bindWindowTitle(window, appWindowTitle(workspaceAppId(target)));
+  installWorkspaceMenu(window, workspaceAppId(target));
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.webContents.on('will-navigate', (event, address) => { try { popoutTarget(address, target); } catch { event.preventDefault(); } });
   window.once('closed', () => { workspaceWindows.delete(target); assistantPanels.close(window); focusLauncher(); });
@@ -302,7 +302,7 @@ async function openWorkspaceWindow(senderWindow) {
 
 function appWindowForSender(sender) {
   const app = appWindows.forSender(sender); if (app) return app;
-  for (const [address, window] of workspaceWindows) if (!window.isDestroyed() && window.webContents === sender) return { window, appId: /^\/app\/principal-?ed/.test(new URL(address).pathname) ? 'principal-ed' : 'builder', detached: true };
+  for (const [address, window] of workspaceWindows) if (!window.isDestroyed() && window.webContents === sender) return { window, appId: workspaceAppId(address), detached: true };
   return null;
 }
 

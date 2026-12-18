@@ -17,7 +17,7 @@ async function copy(relative, destination = relative) {
   const target = join(stage, destination);
   if(sourceOnly && relative==="platform/services")throw Error("Backend consolidation requires a full restage, including central service dependencies.");
   if (sourceOnly) await rm(target, { recursive: true, force: true });
-  await cp(join(root, relative), target, { recursive: true, filter: file => !/\/platform\/services\/tradeed(?:\/|$)/.test(file.replaceAll('\\','/')) && !file.split(/[\\/]/).some(part => ["node_modules","data",".git","modules-runtime"].includes(part)) });
+  await cp(join(root, relative), target, { recursive: true, filter: file => !/\/platform\/services\/tradeed(?:\/|$)/.test(file.replaceAll('\\','/')) && !file.split(/[\\/]/).some(part => ["node_modules","data",".git","modules-runtime","__pycache__"].includes(part)) });
 }
 async function installProduction(directory) {
   if(offlineDependencies){const {indexInstalled,copyProductionRuntime}=await import("../platform/scripts/build/production-runtime.cjs");if(!dependencyIndex)dependencyIndex=await indexInstalled([join(root,"platform/node_modules"),...["dressed","researched"].map(id=>join(root,"platform/services",id,"node_modules")),...extraDependencyRoots]);runtimeReport.push(await copyProductionRuntime({sourceDirectory:join(root,directory),targetDirectory:join(stage,directory,"node_modules"),index:dependencyIndex}));return;}
@@ -75,6 +75,7 @@ for (const item of [
 await copy("apps/tradeed/frontend");
 await copy("apps/tradeed/timsys.app.json");
 await copy("apps/principaled/dist");
+for (const item of ['dist/frontend', 'timsys.app.json', 'timsys.services.json']) await copy('apps/tpt/' + item);
 for (const app of ['principaled', 'researched', 'dressed', 'tradeed']) {
   await copy(`apps/${app}/timsys.services.json`);
   await copy(`apps/${app}/ai-adapter.json`);
@@ -89,6 +90,10 @@ for (const app of ['principaled', 'dressed', 'researched', 'tradeed']) {
   }
 }
 if (!sourceOnly) {
+  const solverRuntime = process.env.TIMSYS_SOLVER_RUNTIME_ROOT || join(root, 'apps/launcher/.cache/tpt-python');
+  const { verify } = await import('../platform/scripts/prepare-school-solver-runtime.cjs');
+  await verify(solverRuntime);
+  await cp(solverRuntime, join(stage, 'platform/services/school-planning/runtime/python'), { recursive: true });
   await installProduction("platform");
   await rename(join(stage, "platform", "node_modules"), join(stage, "platform", "modules-runtime"));
   for(const app of ["dressed","researched"]){const dir="platform/services/"+app;await installProduction(dir);await rename(join(stage,dir,"node_modules"),join(stage,dir,"modules-runtime"));await copy("platform/packages/app-sdk",dir+"/modules-runtime/@timsys/app-sdk");await copy("platform/packages/domain-http",dir+"/modules-runtime/@timsys/domain-http");}

@@ -9,6 +9,9 @@ function boot(ctx) {
     [Date.now()],
   );
   ctx.serviceHost = new ServiceHost(ctx);
+  ctx.serviceHost.register(require('../../services/school-planning/discovery-contract.json'), {
+    contract: async () => ({ contract: JSON.stringify(require('../../services/school-planning/contract.json')) }),
+  });
   ctx.wardrobe =
     new (require("../../services/wardrobe/service.cjs").WardrobeService)({log:ctx.log});
   const wardrobe = require("../../services/wardrobe/contract.cjs");

@@ -18,5 +18,25 @@
       "basePath": "/api/timsys/v1/apps/researched/backend/1.0.0"
     }
   ],
-  "externalGateways": [{"appId":"tradeed","contract":"platform/native/desktop/tradeed-sandbox-contract.json","implementationOwner":"tradeed-sandbox","mode":"inspection","basePath":"/api/timsys/v1/apps/tradeed/backend/1.0.0"}]
+  "externalGateways": [
+    {
+      "appId": "tradeed",
+      "contract": "platform/native/desktop/tradeed-sandbox-contract.json",
+      "implementationOwner": "tradeed-sandbox",
+      "mode": "inspection",
+      "basePath": "/api/timsys/v1/apps/tradeed/backend/1.0.0"
+    }
+  ],
+  "sharedServices": [
+    {
+      "basePath": "/api/timsys/v1/apps/{appId}/shared/school-planning/1.0.0",
+      "serviceId": "school-planning",
+      "apps": [
+        "tpt",
+        "principaled"
+      ],
+      "contract": "platform/services/school-planning/contract.json",
+      "root": "platform/services/school-planning"
+    }
+  ]
 }
