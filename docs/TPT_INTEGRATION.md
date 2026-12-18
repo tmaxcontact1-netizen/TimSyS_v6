@@ -38,6 +38,10 @@ Full Windows staging verifies and copies `TIMSYS_SOLVER_RUNTIME_ROOT` (or `apps/
 
 Main integration and installer preparation also harden startup selection: the packaged bootstrap and native update manager apply the full installer baseline before selecting downloaded code. Older downloaded platform, launcher and app bundles remain on disk as history but cannot override a newer full installation. Later compatible updates remain selectable. Regression fixtures verify preserved saved work, unchanged update-state bytes and bootstrap selection. No installed profile is reset or copied.
 
+The compatible cohort retains the three already-installed Dress’Ed updates for saved outfits, planners, mannequin previews, garment viewing and collections. Only those scoped commits are carried forward; the older branch’s Research’Ed code is not merged over main. Main’s Back/history navigation and purple styling are retained when resolving frontend conflicts. The existing collections migration remains present under TimSyS ownership.
+
+Migration continuity checks compare source with installed **code files**, not user databases. All 165 common migration files match the deployed bytes, including their historical mixtures of LF and CRLF. Git attributes freeze those bytes so another checkout cannot change a recorded migration checksum. No SQL statement or installed migration ledger is rewritten.
+
 - Controlled MiniSAT and pinned portable CP-SAT success and infeasibility tests.
 - Native persistence, command replay/conflict, rollback, restart, read/edit permissions and central account identity checks.
 - Observation creation, attachment bytes, upload replay/conflict and native leave-form submission checks.

@@ -1,2 +1,8 @@
 # Preserve the vendored grammar distribution byte-for-byte and its documented hashes.
 apps/principaled/public/comment-builder/harper/* -text
+# Applied migrations are byte-hashed. Preserve their deployed LF/CRLF mixtures.
+platform/migrations/*.sql -text whitespace=cr-at-eol
+platform/modules/**/migrations/*.sql -text whitespace=cr-at-eol
+platform/services/wardrobe/migrations/*.sql -text whitespace=cr-at-eol
+platform/services/dressed/migrations/*.sql -text whitespace=cr-at-eol
+platform/services/researched/migrations/*.sql -text whitespace=cr-at-eol
