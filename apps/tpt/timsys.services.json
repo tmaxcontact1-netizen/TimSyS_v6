@@ -1,1 +1,30 @@
-{"appId":"tpt","services":[{"serviceId":"school-planning","version":"1.0.0","owner":"timsys"}]}
+{
+  "schemaVersion": 1,
+  "protocol": "timsys.services.v1",
+  "appId": "tpt",
+  "host": "timsys",
+  "migrationState": "frontend-only",
+  "requiredPermissions": [
+    "admin:service_host:access",
+    "app:tpt:use",
+    "school-planning:read"
+  ],
+  "contracts": [
+    {
+      "serviceId": "school-planning",
+      "version": "1.0.0",
+      "operations": ["contract"]
+    }
+  ],
+  "services": [
+    {"serviceId": "school-planning", "version": "1.0.0", "owner": "timsys"}
+  ],
+  "httpContracts": [
+    {
+      "serviceId": "school-planning",
+      "version": "1.0.0",
+      "owner": "timsys",
+      "basePath": "/api/timsys/v1/apps/tpt/shared/school-planning/1.0.0"
+    }
+  ]
+}
